@@ -42,11 +42,11 @@ public final class MainView extends Main {
     v180.add(new ListItem("Versionshinweise eingeführt"));
     v180.add(new ListItem("Update Vaadin 25.3.5 -> 25.4.0"));
     v180.add(new ListItem("Update Spring Boot Parent 4.1.0 -> 4.2.0"));
-    //v180.add(new ListItem("Update von Java 21 LTS auf Java 25 LTS"));
+    v180.add(new ListItem("Update Java 21 LTS -> 25 LTS"));
 
     final Card cardV180 = new Card();
     cardV180.addThemeVariants(CardVariant.OUTLINED);
-    cardV180.setSubtitle("v.1.8.0");
+    cardV180.setSubtitle("Time Tracker v.1.8.0");
     cardV180.add(v180);
 
     final Card changelog = new Card();
