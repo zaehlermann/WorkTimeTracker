@@ -1,8 +1,13 @@
 package de.zaehlermann.timetracker.base.ui.view;
 
 import com.vaadin.flow.component.UI;
+import com.vaadin.flow.component.card.Card;
+import com.vaadin.flow.component.card.CardVariant;
 import com.vaadin.flow.component.html.Div;
+import com.vaadin.flow.component.html.ListItem;
 import com.vaadin.flow.component.html.Main;
+import com.vaadin.flow.component.html.UnorderedList;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.theme.lumo.LumoUtility;
 import de.zaehlermann.timetracker.base.ui.component.ViewToolbar;
@@ -24,11 +29,32 @@ public final class MainView extends Main {
   MainView() {
     addClassName(LumoUtility.Padding.MEDIUM);
     add(new ViewToolbar(MessageKeys.MAIN.getTranslation()));
-    add(new Div(MessageKeys.MAIN_WELCOME_0.getTranslation()));
-    add(new Div(MessageKeys.MAIN_WELCOME_1.getTranslation()));
-    add(new Div(MessageKeys.MAIN_WELCOME_2.getTranslation()));
-    add(new Div(MessageKeys.MAIN_WELCOME_3.getTranslation()));
-    add(new Div(MessageKeys.MAIN_WELCOME_4.getTranslation()));
+
+    final Card welcome = new Card();
+    welcome.addThemeVariants(CardVariant.OUTLINED);
+    welcome.setTitle(MessageKeys.MAIN_WELCOME_0.getTranslation());
+    welcome.add(new Div(MessageKeys.MAIN_WELCOME_1.getTranslation()));
+    welcome.add(new Div(MessageKeys.MAIN_WELCOME_2.getTranslation()));
+    welcome.add(new Div(MessageKeys.MAIN_WELCOME_3.getTranslation()));
+    welcome.add(new Div(MessageKeys.MAIN_WELCOME_4.getTranslation()));
+
+    final UnorderedList v180 = new UnorderedList();
+    v180.add(new ListItem("Versionshinweise eingeführt"));
+    v180.add(new ListItem("Update auf Vaadin 25.4.0"));
+
+    final Card cardV180 = new Card();
+    cardV180.addThemeVariants(CardVariant.OUTLINED);
+    cardV180.setSubtitle("v.1.8.0");
+    cardV180.add(v180);
+
+    final Card changelog = new Card();
+    changelog.addThemeVariants(CardVariant.OUTLINED);
+    changelog.setTitle("Versionshinweise");
+    changelog.add(cardV180);
+
+    VerticalLayout verticalLayout = new VerticalLayout(welcome, changelog);
+    add(verticalLayout);
+
   }
 
   /**
