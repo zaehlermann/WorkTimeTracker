@@ -40,7 +40,9 @@ public final class MainView extends Main {
 
     final UnorderedList v180 = new UnorderedList();
     v180.add(new ListItem("Versionshinweise eingeführt"));
-    v180.add(new ListItem("Update auf Vaadin 25.4.0"));
+    v180.add(new ListItem("Update Vaadin 25.3.5 -> 25.4.0"));
+    v180.add(new ListItem("Update Spring Boot Parent 4.1.0 -> 4.2.0"));
+    //v180.add(new ListItem("Update von Java 21 LTS auf Java 25 LTS"));
 
     final Card cardV180 = new Card();
     cardV180.addThemeVariants(CardVariant.OUTLINED);
