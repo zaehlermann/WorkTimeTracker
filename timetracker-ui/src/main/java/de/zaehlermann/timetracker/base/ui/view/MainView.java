@@ -1,6 +1,5 @@
 package de.zaehlermann.timetracker.base.ui.view;
 
-import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.card.Card;
 import com.vaadin.flow.component.card.CardVariant;
 import com.vaadin.flow.component.html.Div;
@@ -54,15 +53,7 @@ public final class MainView extends Main {
     changelog.setTitle("Versionshinweise");
     changelog.add(cardV180);
 
-    VerticalLayout verticalLayout = new VerticalLayout(welcome, changelog);
+    final VerticalLayout verticalLayout = new VerticalLayout(welcome, changelog);
     add(verticalLayout);
-
-  }
-
-  /**
-   * Navigates to the main view.
-   */
-  public static void showMainView() {
-    UI.getCurrent().navigate(MainView.class);
   }
 }
