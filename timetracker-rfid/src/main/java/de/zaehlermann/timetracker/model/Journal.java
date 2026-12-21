@@ -198,17 +198,30 @@ public class Journal {
   }
 
   private String printJournalHeader(final JournalSummaryType journalSummaryType) {
-    return "# " + Messages.get(MessageKeys.EMPLOYEE_SUMMARY) + System.lineSeparator() +
-      getEmployeeWorkModelSummaryItems().stream()
+    final StringBuilder sb = new StringBuilder()
+      .append("# ").append(Messages.get(MessageKeys.EMPLOYEE_SUMMARY))
+      .append(System.lineSeparator())
+      .append(getEmployeeWorkModelSummaryItems().stream()
         .map(JournalSummaryItem::toTxtLine)
-        .collect(Collectors.joining()) +
-      System.lineSeparator() +
-      "# " + Messages.get(MessageKeys.TIME_JOURNAL_SUMMARY) + System.lineSeparator() +
-      getJournalSummaryItems(journalSummaryType).stream()
-        .map(JournalSummaryItem::toTxtLine)
-        .collect(Collectors.joining()) +
-      System.lineSeparator() +
-      "# " + Messages.get(MessageKeys.TIME_JOURNAL_DETAILS) + System.lineSeparator();
+        .collect(Collectors.joining()))
+      .append(System.lineSeparator());
+
+    if (journalSummaryType == JournalSummaryType.ALL_DETAILS) {
+
+      sb.append("# ")
+        .append(Messages.get(MessageKeys.TIME_JOURNAL_SUMMARY))
+        .append(System.lineSeparator())
+        .append(getJournalSummaryItems(journalSummaryType).stream()
+          .map(JournalSummaryItem::toTxtLine)
+          .collect(Collectors.joining()))
+        .append(System.lineSeparator());
+    }
+
+    sb.append("# ")
+      .append(Messages.get(MessageKeys.TIME_JOURNAL_DETAILS))
+      .append(System.lineSeparator());
+
+    return sb.toString();
   }
 
   public List<JournalSummaryItem> getJournalSummaryItems(final JournalSummaryType journalSummaryType) {
