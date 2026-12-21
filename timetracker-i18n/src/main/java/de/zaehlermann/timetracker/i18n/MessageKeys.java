@@ -65,6 +65,8 @@ public enum MessageKeys {
   WORKDAY_CORRECTION("workday.correction"),
   WORKDAY_HOURS("workday.hours"),
   WORKDAY_SALDO("workday.saldo"),
+  WORKDAY_SALDO_ACCUMULATED("workday.saldo.accumulated"),
+
 
   DAILY_WORKTIME("workmodel.daily_worktime"),
   DAILY_BREAKTIME("workmodel.daily_breaktime"),

@@ -151,10 +151,19 @@ public class Journal {
   }
 
   public void createJournalPdf(final File file, final JournalSummaryType journalSummaryType) {
-    final List<List<String>> pdfTableRows = workdays.stream()
-      .filter(w -> w.isInSelectedRange(selectedYear, selectedMonth))
-      .map(Workday::toPdfRow)
-      .collect(Collectors.toList());
+    final List<List<String>> pdfTableRows = new ArrayList<>();
+    BigDecimal saldoAccumulated = BigDecimal.ZERO;
+
+    for (final Workday workday : workdays) {
+      if (workday.isInSelectedRange(selectedYear, selectedMonth)) {
+        // 1. accumulate
+        saldoAccumulated = saldoAccumulated.add(workday.getSaldo());
+        workday.setSaldoAccumulated(saldoAccumulated);
+
+        // 2.map to pdf
+        pdfTableRows.add(workday.toPdfRow());
+      }
+    }
 
     try {
       new PdfBuilder(file)

@@ -28,7 +28,8 @@ public class Workday {
       Messages.get(MessageKeys.WORKDAY_LOGOUT),
       Messages.get(MessageKeys.WORKDAY_CORRECTION),
       Messages.get(MessageKeys.WORKDAY_HOURS),
-      Messages.get(MessageKeys.WORKDAY_SALDO)
+      Messages.get(MessageKeys.WORKDAY_SALDO),
+      Messages.get(MessageKeys.WORKDAY_SALDO_ACCUMULATED)
     );
   public static final String HEADER_LINE_CSV = String.join(";", HEADER_LINE_PDF);
 
@@ -89,7 +90,8 @@ public class Workday {
       (logout != null ? logout.format(TimeFormat.TIME_FORMAT) : ""),
       (corrected ? "X" : ""),
       getHoursDayInPlaceFormatted(),
-      getSaldoFormatted());
+      getSaldoFormatted(),
+      getSaldoAccumulatedFormatted());
   }
 
   @NonNull

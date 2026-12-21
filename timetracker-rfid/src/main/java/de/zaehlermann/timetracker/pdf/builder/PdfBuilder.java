@@ -5,6 +5,7 @@ import org.openpdf.text.Document;
 import org.openpdf.text.DocumentException;
 import org.openpdf.text.Font;
 import org.openpdf.text.FontFactory;
+import org.openpdf.text.PageSize;
 import org.openpdf.text.Paragraph;
 import org.openpdf.text.pdf.PdfWriter;
 
@@ -27,7 +28,7 @@ public class PdfBuilder {
   }
 
   public PdfBuilder(@NonNull final File file) throws FileNotFoundException {
-    this.document = new Document();
+    this.document = new Document(PageSize.A4);
     this.writer = PdfWriter.getInstance(document, new FileOutputStream(file));
     this.writer.setPageEvent(new FooterEvent());
   }
