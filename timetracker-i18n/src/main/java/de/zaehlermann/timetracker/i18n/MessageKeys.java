@@ -54,6 +54,7 @@ public enum MessageKeys {
   TIME_JOURNAL_CORRECTION("time.journal.correction"),
   TIME_JOURNAL_HOURS("time.journal.hours"),
   TIME_JOURNAL_SALDO("time.journal.saldo"),
+  TIME_JOURNAL_SALDO_ACCUMULATED("time.journal.saldo.accumulated"),
   TIME_JOURNAL_TOTAL_DAYS("time.journal.total"),
 
   WORKDAY_DATE("workday.date"),

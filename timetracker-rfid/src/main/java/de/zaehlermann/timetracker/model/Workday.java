@@ -39,6 +39,7 @@ public class Workday {
   private final Duration hoursDayInPlace;
   private final AbsenceType absenceType;
   private final BigDecimal saldo;
+  private BigDecimal saldoAccumulated;
 
   public Workday(@NonNull final LocalDate day,
                  @Nullable final Absence absences,
@@ -173,6 +174,20 @@ public class Workday {
   @NonNull
   public String getSaldoFormatted() {
     return TimeFormat.formatHoursHHmm(getSaldo());
+  }
+
+  @NonNull
+  public BigDecimal getSaldoAccumulated() {
+    return saldoAccumulated;
+  }
+
+  public void setSaldoAccumulated(@NonNull final BigDecimal saldoAccumulated) {
+    this.saldoAccumulated = saldoAccumulated;
+  }
+
+  @NonNull
+  public String getSaldoAccumulatedFormatted() {
+    return TimeFormat.formatHoursHHmm(getSaldoAccumulated());
   }
 
   public boolean isInSelectedRange(@NonNull final Integer selectedYear, @Nullable final Integer selectedMonth) {

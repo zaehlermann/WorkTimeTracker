@@ -59,6 +59,7 @@ public class TimeJournalView extends Main {
   private static final String COLUMN_DATE = "Date";
   public static final String COLUMN_HOURS = "Hours";
   public static final String COLUMN_SALDO = "Saldo";
+  public static final String COLUMN_SALDO_ACCUMULATED = "Saldo cum.";
   public static final String COLUMN_ABSENCE = "Absence";
   public static final String COLUMN_CORRECTED = "Corrected";
   public static final String COLUMN_WEEKDAY = "Weekday";
@@ -153,6 +154,10 @@ public class TimeJournalView extends Main {
     workdayGrid.addColumn(Workday::getSaldoFormatted)
       .setKey(COLUMN_SALDO)
       .setHeader(MessageKeys.TIME_JOURNAL_SALDO.getTranslation())
+      .setTextAlign(ColumnTextAlign.END);
+    workdayGrid.addColumn(Workday::getSaldoAccumulatedFormatted)
+      .setKey(COLUMN_SALDO_ACCUMULATED)
+      .setHeader(MessageKeys.TIME_JOURNAL_SALDO_ACCUMULATED.getTranslation())
       .setTextAlign(ColumnTextAlign.END);
 
     workdayGrid.setColumnReorderingAllowed(true);

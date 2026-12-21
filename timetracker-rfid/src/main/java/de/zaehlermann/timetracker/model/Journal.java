@@ -279,9 +279,17 @@ public class Journal {
   }
 
   public List<Workday> getSelectedWorkdays() {
-    return workdays.stream()
+    final List<Workday> selectedWorkdays = workdays.stream()
       .filter(w -> w.isInSelectedRange(selectedYear, selectedMonth))
       .toList();
+
+    BigDecimal saldoAccumulated = new BigDecimal(0);
+    for (final Workday workday : selectedWorkdays) {
+      saldoAccumulated = saldoAccumulated.add(workday.getSaldo());
+      workday.setSaldoAccumulated(saldoAccumulated);
+    }
+
+    return selectedWorkdays;
   }
 
   public long getSelectedTotalDays() {
